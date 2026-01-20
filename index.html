@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- MVP: Viewport locked, no zoom -->
+    <title>TACTICAL_HUD_V1</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 
+           MVP SCREEN STRUCTURE
+           All screens present in DOM, toggled via .hidden class.
+        -->
+
+        <!-- 1. Boot / System Init -->
+        <section id="screen-boot" class="screen">
+            <div class="panel">
+                <h1 class="text-accent">SYSTEM_INIT</h1>
+                <p class="text-muted">LOADING MODULES...</p>
+                <div class="loader">
+                    <span class="text-muted">[....................]</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Mission Select -->
+        <section id="screen-mission-select" class="screen hidden">
+            <div class="panel">
+                <header>
+                    <span class="label text-warning">MISSION_SELECT</span>
+                    <span class="status text-muted">STREAK: <span id="streak-counter" class="text-accent">0</span> |
+                        AWAITING_INPUT</span>
+                </header>
+                <div class="content">
+                    <label for="mission-input" class="text-muted">ENTER_DESIGNATION:</label>
+                    <input type="text" id="mission-input" placeholder="SEARCH_PROTOCOL..." autofocus>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Briefing Screen -->
+        <section id="screen-briefing" class="screen hidden">
+            <div class="panel">
+                <h2 class="text-accent" id="briefing-title">MISSION_BRIEFING</h2>
+                <div class="divider"></div>
+                <div id="briefing-content">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Problem Screen -->
+        <section id="screen-problem" class="screen hidden">
+            <div class="panel border-danger">
+                <h2 class="text-danger">ANOMALY_DETECTED</h2>
+                <div id="problem-content">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Decision Screen -->
+        <section id="screen-decision" class="screen hidden">
+            <div class="panel">
+                <h2 id="decision-question">REQUIRED_ACTION</h2>
+                <p class="text-muted">CHOOSE PROTOCOL:</p>
+                <div class="options" id="decision-options">
+                    <!-- Dynamic Options -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Intel Screen -->
+        <section id="screen-intel" class="screen hidden">
+            <div class="panel">
+                <h2 class="text-accent">INTEL_ACQUIRED</h2>
+                <div class="data-grid" id="intel-content">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Execution Result Screen -->
+        <section id="screen-execution" class="screen hidden">
+            <div class="panel">
+                <h2 class="text-accent">OPERATION_COMPLETE</h2>
+                <div id="execution-content">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

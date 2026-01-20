@@ -1,0 +1,132 @@
+{
+  "read_csv": {
+    "briefing": [
+      "TARGET: DATA INGESTION PIPELINE",
+      "STATUS: CRITICAL FAILURE IN CSV PARSING MODULE."
+    ],
+    "problem_code": "df = pd.read_csv('data.csv')",
+    "alerts": [
+      "ERROR: EXPECTED 1 FIELDS IN LINE 12, SAW 3.",
+      "PARSER_ERROR: ERROR TOKENIZING DATA."
+    ],
+    "question": "IDENTIFY FAILURE VECTOR",
+    "options": [
+      "DELIMITER MISCONFIGURATION",
+      "MEMORY OVERFLOW",
+      "PARSER FAULT"
+    ],
+    "correct_option": "DELIMITER MISCONFIGURATION",
+    "intel": [
+      "DOCS: 'CHARACTER OR REGEX PATTERN TO TREAT AS THE DELIMITER.'",
+      "DOCS: 'IF SEP=NONE... C ENGINE CANNOT AUTOMATICALLY DETECT.'",
+      "DEFAULT SEPARATOR IS ','",
+      "SOURCE VERIFIED"
+    ],
+    "fix_code": "pd.read_csv('data.csv', sep=';')",
+    "resolution": [
+      "PATCH APPLIED: SEPARATOR DEFINED.",
+      "PIPELINE RESTORED."
+    ],
+    "doc_source": {
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html",
+      "section": "Parameters"
+    }
+  },
+  "loc_iloc": {
+    "briefing": [
+      "TARGET: ROW RETRIEVAL SYSTEM",
+      "STATUS: INDEXING PROTOCOL MISMATCH DETECTED."
+    ],
+    "problem_code": "df.iloc['2024-01-01']",
+    "alerts": [
+      "TYPE_ERROR: CANNOT INDEX BY LOCATION WITH NON-INTEGER KEY.",
+      "INDEX_ERROR: POSITIONAL INDEXERS ARE OUT-OF-BOUNDS."
+    ],
+    "question": "IDENTIFY INDEXING MISMATCH",
+    "options": [
+      "LABEL USED IN POSITIONAL INDEXER",
+      "INDEX OUT OF BOUNDS",
+      "DATETIME FORMAT INVALID"
+    ],
+    "correct_option": "LABEL USED IN POSITIONAL INDEXER",
+    "intel": [
+      "DOCS: 'ILOC: PURELY INTEGER-LOCATION BASED INDEXING.'",
+      "DOCS: 'LOC: ACCESS A GROUP OF ROWS AND COLUMNS BY LABEL(S).'",
+      "SOURCE VERIFIED"
+    ],
+    "fix_code": "df.loc['2024-01-01']",
+    "resolution": [
+      "TARGET ACQUIRED.",
+      "RETRIEVAL CONFIRMED."
+    ],
+    "doc_source": {
+      "url": "https://pandas.pydata.org/docs/user_guide/indexing.html",
+      "section": "Selection by position"
+    }
+  },
+  "groupby_agg": {
+    "briefing": [
+      "TARGET: SUMMARY REPORT GENERATOR",
+      "STATUS: OUTPUT CORRUPTION ERROR."
+    ],
+    "problem_code": "grouped = df.groupby('sector')",
+    "alerts": [
+      "WARNING: OPERATION PRODUCED OBJECT REFERENCE, NOT VALUES.",
+      "DATA STREAM CONTAINS <pandas.core.groupby...>"
+    ],
+    "question": "DIAGNOSE MISSING STEP",
+    "options": [
+      "GROUP KEY MISSING",
+      "AGGREGATION FUNCTION MISSING",
+      "DATAFRAME IS EMPTY"
+    ],
+    "correct_option": "AGGREGATION FUNCTION MISSING",
+    "intel": [
+      "DOCS: 'SPLITTING THE DATA INTO GROUPS BASED ON SOME CRITERIA.'",
+      "DOCS: 'AGGREGATION: COMPUTE A SUMMARY STATISTIC FOR EACH GROUP.'",
+      "REQUIRES METHOD (SUM, MEAN) TO COMPUTE.",
+      "SOURCE VERIFIED"
+    ],
+    "fix_code": "df.groupby('sector').sum()",
+    "resolution": [
+      "VALUES COMPUTED.",
+      "REPORT GENERATED."
+    ],
+    "doc_source": {
+      "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "section": "Aggregation"
+    }
+  },
+  "isnull_fillna": {
+    "briefing": [
+      "TARGET: DATA CLEANING SUBROUTINE",
+      "STATUS: NULL POINTERS PERSIST."
+    ],
+    "problem_code": "df.fillna(0)",
+    "alerts": [
+      "AUDIT FAILED: NAN VALUES REMAIN IN DATASET.",
+      "CHANGES DISCARDED IMMEDIATELY."
+    ],
+    "question": "ISOLATE PERSISTENCE CAUSE",
+    "options": [
+      "INPLACE PARAMETER FALSE BY DEFAULT",
+      "VALUE 0 IS INVALID",
+      "DF IS READ-ONLY"
+    ],
+    "correct_option": "INPLACE PARAMETER FALSE BY DEFAULT",
+    "intel": [
+      "DOCS: 'FILL NA/NAN VALUES USING THE SPECIFIED METHOD.'",
+      "DOCS: 'OBJECT WITH MISSING VALUES FILLED OR NONE IF INPLACE=TRUE.'",
+      "SOURCE VERIFIED"
+    ],
+    "fix_code": "df = df.fillna(0)",
+    "resolution": [
+      "NULLS ELIMINATED.",
+      "DATA INTEGRITY 100%."
+    ],
+    "doc_source": {
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html",
+      "section": "Returns"
+    }
+  }
+}
